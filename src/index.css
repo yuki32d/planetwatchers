@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --bg-space: #0b0d17;
+  --panel-bg: rgba(16, 20, 31, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-space);
+  color: white;
+  font-family: 'Inter', -apple-system, sans-serif;
+  /* overflow:hidden removed — only applied to .dashboard-root so mobile page can scroll */
+}
+
+/* Applied only to the main 3D globe dashboard */
+.dashboard-root {
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Custom Scrollbar for panel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.4);
+}
